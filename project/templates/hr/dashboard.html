@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard RH{% endblock %}
+
+{% block content %}
+  <h2>Olá, {{ current_user.email }}! (Gestor de RH)</h2>
+  
+  <article>
+    <hgroup>
+      <h3>Gerenciar Vagas</h3>
+      <a href="{{ url_for('hr.publicar_vaga') }}" role="button">Publicar Nova Vaga</a>
+    </hgroup>
+    
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Departamento</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for vaga in vagas %}
+        <tr>
+          <td>{{ vaga.titulo }}</td>
+          <td>{{ vaga.departamento }}</td>
+          <td>{{ vaga.status }}</td>
+          <td>
+            <a href="{{ url_for('hr.ver_candidatos', id_vaga=vaga.idVaga) }}" role="button" class="contrast outline">
+              Ver Candidatos ({{ vaga.candidatos|length }})
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhuma vaga publicada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h3 style="color: var(--pico-del-color);">Desligamentos Pendentes (Aprovados por Gestor)</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Gestor Aprovador</th>
+          <th>Data Solicitação</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in demissoes %}
+        <tr>
+          <td>{{ d.colaborador.nome }}</td>
+          <td>{{ d.gestor_aprovador.nome }}</td>
+          <td>{{ d.data_solicitacao.strftime('%d/%m/%Y') }}</td>
+          <td>
+            <a href="{{ url_for('hr.processar_desligamento', id_demissao=d.id) }}" role="button" class="contrast">
+              Processar Desligamento
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhum desligamento pendente de processamento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h3>Relatórios e Lançamentos</h3>
+    <a href="{{ url_for('hr.relatorio_ponto') }}" role="button" class="contrast">Gerar Relatório de Ponto</a>
+    <a href="{{ url_for('hr.lancar_contracheque') }}" role="button">Lançar Contracheque</a>
+  </article>
+  
+  <article>
+    <hgroup>
+      <h3>Gerenciar Treinamentos</h3>
+      <a href="{{ url_for('hr.cadastrar_treinamento') }}" role="button">Novo Treinamento</a>
+    </hgroup>
+    <table>
+      <thead>
+        <tr><th>Título</th><th>Data</th><th>Nº Inscritos</th></tr>
+      </thead>
+      <tbody>
+        {% for t in treinamentos %}
+        <tr>
+          <td>{{ t.titulo }}</td>
+          <td>{{ t.data_inicio.strftime('%d/%m/%Y') }}</td>
+          <td>{{ t.inscritos|length }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhum treinamento cadastrado.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  
+{% endblock %}

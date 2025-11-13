@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block title %}Revisar Documentação{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Revisão Final para Contratação</h2>
+    <h3>Candidato: {{ candidatura.candidato.nome }}</h3>
+    <h4>Vaga: {{ candidatura.vaga.titulo }}</h4>
+  </hgroup>
+  
+  <article>
+    <h4>Documentos Enviados pelo Candidato</h4>
+    <table>
+      <thead>
+        <tr><th>Tipo</th><th>Arquivo (Link/Nome)</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for doc in documentos %}
+        <tr>
+          <td>{{ doc.tipo }}</td>
+          <td>{{ doc.arquivo }}</td>
+          <td>{{ doc.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">O candidato ainda não enviou documentos.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h4>Ação Final</h4>
+    <p>Ao clicar em "Contratar", você irá:</p>
+    <ol>
+      <li>Alterar o status da vaga para "Fechada".</li>
+      <li>Alterar o status da candidatura para "Contratado".</li>
+      <li><strong>Converter o perfil de 'Candidato' para 'Colaborador'.</strong></li>
+    </ol>
+    
+    <form action="{{ url_for('hr.contratar_candidato', id_candidatura=candidatura.id) }}" method="POST">
+      <button type="submit" class="contrast">Efetivar Contratação</button>
+      <a href="{{ url_for('hr.ver_candidatos', id_vaga=candidatura.vaga_id) }}" role="button" class="secondary">Voltar (Cancelar)</a>
+    </form>
+  </article>
+{% endblock %}

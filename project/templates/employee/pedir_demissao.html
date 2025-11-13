@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Pedir Demissão{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Solicitação de Demissão</h2>
+    <h3>Olá, {{ colaborador.nome }}.</h3>
+    <p>Lamentamos que você queira sair. Esta ação iniciará o processo de desligamento junto ao seu gestor e ao RH. Por favor, confirme sua decisão.</p>
+  </hgroup>
+  
+  <article>
+    <form method="POST">
+      <label for="motivo">Motivo da Saída (Opcional)</label>
+      <textarea id="motivo" name="motivo" rows="4"></textarea>
+      
+      <button type"submit" style="background-color: var(--pico-del-color);">
+        Confirmar Pedido de Demissão
+      </button>
+      <a href="{{ url_for('employee.dashboard') }}" role="button" class="secondary">
+        Cancelar (Voltar)
+      </a>
+    </form>
+  </article>
+{% endblock %}

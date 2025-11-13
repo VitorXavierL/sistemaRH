@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Enviar Documentação{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Envio de Documentação</h2>
+    <h3>Parabéns pela aprovação na vaga: {{ candidatura.vaga.titulo }}!</h3>
+    <h4>Envie os documentos solicitados abaixo.</h4>
+  </hgroup>
+  
+  <article>
+    <h4>Documentos Já Enviados</h4>
+    <table>
+      <thead>
+        <tr><th>Tipo</th><th>Arquivo (Link/Nome)</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for doc in documentos %}
+        <tr>
+          <td>{{ doc.tipo }}</td>
+          <td>{{ doc.arquivo }}</td>
+          <td>{{ doc.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhum documento enviado ainda.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h4>Enviar Novo Documento</h4>
+    <form method="POST">
+      <label for="tipo">Tipo de Documento</label>
+      <select id="tipo" name="tipo" required>
+        <option value="RG">RG</option>
+        <option value="CPF">CPF</option>
+        <option value="Comprovante de Endereço">Comprovante de Endereço</option>
+        <option value="Diploma">Diploma</option>
+      </select>
+      
+      <label for="arquivo">Arquivo (simulado: cole um link ou digite o nome)</label>
+      <input type="text" id="arquivo" name="arquivo" placeholder="ex: link_do_meu_rg.pdf" required>
+      
+      <button type="submit">Enviar Documento</button>
+    </form>
+  </article>
+  
+  <a href="{{ url_for('candidate.status') }}" role="button" class="secondary">Voltar para Minhas Candidaturas</a>
+{% endblock %}

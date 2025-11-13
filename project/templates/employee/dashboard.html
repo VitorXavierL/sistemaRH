@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard do Colaborador{% endblock %}
+
+{% block content %}
+  <h2>Olá, {{ colaborador.nome }}!</h2>
+  
+  <article>
+    <h3>Registro de Ponto</h3>
+    
+    {% if not ponto_hoje %}
+      <p>Você ainda não bateu o ponto hoje.</p>
+      <form action="{{ url_for('employee.bater_ponto') }}" method="POST">
+        <button type="submit" class="contrast">Bater Ponto (Entrada)</button>
+      </form>
+    
+    {% elif ponto_hoje and not ponto_hoje.horaSaida %}
+      <p>Entrada registrada às: <strong>{{ ponto_hoje.horaEntrada.strftime("%H:%M") }}</strong></p>
+      <form action="{{ url_for('employee.bater_ponto') }}" method="POST">
+        <button type="submit">Bater Ponto (Saída)</button>
+      </form>
+    
+    {% else %}
+      <p>Registro de hoje completo:</p>
+      <ul>
+        <li>Entrada: <strong>{{ ponto_hoje.horaEntrada.strftime("%H:%M") }}</strong></li>
+        <li>Saída: <strong>{{ ponto_hoje.horaSaida.strftime("%H:%M") }}</strong></li>
+      </ul>
+    {% endif %}
+    
+    <a href="{{ url_for('employee.meu_ponto') }}">Ver histórico completo</a>
+    <a href="{{ url_for('employee.minhas_avaliacoes') }}">Consultar minhas avaliações</a>
+    <a href="{{ url_for('employee.meus_contracheques') }}">Consultar meus contracheques</a>
+    <a href="{{ url_for('employee.ver_treinamentos') }}">Ver Treinamentos</a>
+  </article>
+
+  
+  <article>
+    <h3>Solicitar Férias</h3>
+    <form method="POST">
+      <div class="grid">
+        <label for="dataInicio">Data de Início
+          <input type="date" id="dataInicio" name="dataInicio" required>
+        </label>
+        <label for="dataFim">Data de Fim
+          <input type="date" id="dataFim" name="dataFim" required>
+        </label>
+      </div>
+      <button type="submit">Solicitar</button>
+    </form>
+  </article>
+  
+  <article>
+    <h3>Minhas Solicitações de Férias</h3>
+    <table>
+      <thead><tr><th>Início</th><th>Fim</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for s in solicitacoes %}
+        <tr>
+          <td>{{ s.dataInicio.strftime('%d/%m/%Y') }}</td>
+          <td>{{ s.dataFim.strftime('%d/%m/%Y') }}</td>
+          <td>{{ s.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Nenhuma solicitação encontrada.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h3 style="color: var(--pico-del-color);">Desligamento</h3>
+    {% if colaborador.demissao %}
+      <p>Seu pedido de demissão está em andamento.</p>
+      <p>Status: <strong>{{ colaborador.demissao.status }}</strong></p>
+    {% else %}
+      <p>Deseja solicitar seu desligamento da empresa?</p>
+      <a href="{{ url_for('employee.pedir_demissao') }}" role="button" class="secondary outline">
+        Solicitar Demissão
+      </a>
+    {% endif %}
+  </article>
+  {% endblock %}

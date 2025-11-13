@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-br" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"/>
+    <title>Sistema de RH - {% block title %}{% endblock %}</title>
+  </head>
+  <body>
+    <nav class="container-fluid">
+      <ul>
+        <li><a href="{{ url_for('index') }}"><strong>Sistema RH</strong></a></li>
+      </ul>
+      <ul>
+        {% if current_user.is_authenticated %}
+          <li><a href="#">Logado como: {{ current_user.email }} ({{ current_user.role }})</a></li>
+          <li><a href="{{ url_for('auth.logout') }}" role="button" class="secondary">Sair</a></li>
+        {% else %}
+          <li><a href="{{ url_for('auth.login') }}">Login</a></li>
+          <li><a href="{{ url_for('candidate.ver_vagas') }}">Ver Vagas</a></li>
+          <li><a href="{{ url_for('auth.register') }}" role="button">Cadastrar Currículo</a></li>
+        {% endif %}
+      </ul>
+    </nav>
+    
+    <main class="container">
+      {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        {% for message in messages %}
+          <article style="background-color: var(--pico-info-background); border-color: var(--pico-info-border);">
+            {{ message }}
+          </article>
+        {% endfor %}
+      {% endif %}
+      {% endwith %}
+      
+      {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="container">
+      <small>Sistema de RH - 2025</small>
+    </footer>
+  </body>
+</html>

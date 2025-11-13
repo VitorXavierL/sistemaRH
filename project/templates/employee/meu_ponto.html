@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Meu Histórico de Ponto{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Meu Histórico de Ponto</h2>
+    <h3>Colaborador: {{ colaborador.nome }}</h3>
+  </hgroup>
+  
+  <article>
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Entrada</th>
+          <th>Saída</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for dia in historico %}
+        <tr>
+          <td>{{ dia.data.strftime('%d/%m/%Y') }}</td>
+          <td>{{ dia.horaEntrada.strftime("%H:%M") if dia.horaEntrada else '---' }}</td>
+          <td>{{ dia.horaSaida.strftime("%H:%M") if dia.horaSaida else '---' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3">Nenhum registro de ponto encontrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('employee.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard</a>
+  </article>
+{% endblock %}

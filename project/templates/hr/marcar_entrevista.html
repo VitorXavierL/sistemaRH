@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Marcar Entrevista{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Marcar Entrevista</h2>
+    <h3>Candidato: {{ candidatura.candidato.nome }}</h3>
+    <h4>Vaga: {{ candidatura.vaga.titulo }}</h4>
+  </hgroup>
+  
+  <article>
+    <form method="POST">
+      <div class="grid">
+        <label for="data">Data da Entrevista</label>
+        <input type="date" id="data" name="data" required>
+        
+        <label for="hora">Hora da Entrevista</label>
+        <input type="time" id="hora" name="hora" required>
+      </div>
+      
+      <button type="submit">Agendar</button>
+      <a href="{{ url_for('hr.ver_candidatos', id_vaga=candidatura.vaga_id) }}" role="button" class="secondary">Cancelar</a>
+    </form>
+  </article>
+{% endblock %}

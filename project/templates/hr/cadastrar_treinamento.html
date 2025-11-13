@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Cadastrar Treinamento{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Cadastrar Novo Treinamento</h2>
+    <h3>Preencha os dados do treinamento</h3>
+  </hgroup>
+  
+  <article>
+    <form method="POST">
+      <label for="titulo">Título do Treinamento</label>
+      <input type="text" id="titulo" name="titulo" required>
+      
+      <label for="data_inicio">Data de Início</label>
+      <input type="date" id="data_inicio" name="data_inicio" required>
+      
+      <label for="descricao">Descrição</label>
+      <textarea id="descricao" name="descricao" rows="4"></textarea>
+      
+      <button type="submit">Cadastrar</button>
+      <a href="{{ url_for('hr.dashboard') }}" role="button" class="secondary">Cancelar</a>
+    </form>
+  </article>
+{% endblock %}

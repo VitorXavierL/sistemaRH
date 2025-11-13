@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard do Gestor{% endblock %}
+
+{% block content %}
+  <h2>Olá, Gestor {{ gestor.nome }}!</h2>
+  
+  <article>
+    <h3>Meus Colaboradores</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Departamento</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for colab in colaboradores %}
+        <tr>
+          <td>{{ colab.nome }}</td>
+          <td>{{ colab.departamento }}</td>
+          <td>
+            <a href="{{ url_for('manager.avaliar_colaborador', id=colab.id) }}" role="button" class="contrast">Avaliar Desempenho</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Você não gerencia nenhum colaborador.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h3 style="color: var(--pico-del-color);">Pedidos de Demissão Pendentes</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Data Solicitação</th>
+          <th>Motivo</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for d in demissoes %}
+        <tr>
+          <td>{{ d.colaborador.nome }}</td>
+          <td>{{ d.data_solicitacao.strftime('%d/%m/%Y') }}</td>
+          <td>{{ d.motivo }}</td>
+          <td>
+            <a href="{{ url_for('manager.autorizar_demissao', id_demissao=d.id) }}" role="button" class="contrast">
+              Dar Ciência (Autorizar)
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhum pedido de demissão pendente.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h3>Solicitações Pendentes de Férias</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Início</th>
+          <th>Fim</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in pendentes_ferias %} <tr>
+          <td>{{ p.colaborador.nome }}</td>
+          <td>{{ p.dataInicio.strftime('%d/%m/%Y') }}</td>
+          <td>{{ p.dataFim.strftime('%d/%m/%Y') }}</td>
+          <td>
+            <a href="{{ url_for('manager.aprovar_ferias', id=p.idFerias) }}" role="button" class="contrast">Aprovar</a>
+            <a href="{{ url_for('manager.reprovar_ferias', id=p.idFerias) }}" role="button" class="secondary">Reprovar</a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhuma solicitação pendente.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+  
+{% endblock %}

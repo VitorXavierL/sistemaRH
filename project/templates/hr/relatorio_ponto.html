@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Relatório de Ponto{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Relatório Geral de Ponto</h2>
+    <h3>Todos os registros de colaboradores</h3>
+  </hgroup>
+  
+  <article>
+    <table>
+      <thead>
+        <tr>
+          <th>Colaborador</th>
+          <th>Data</th>
+          <th>Entrada</th>
+          <th>Saída</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in registros %}
+        <tr>
+          <td>{{ r.colaborador.nome }}</td>
+          <td>{{ r.data.strftime('%d/%m/%Y') }}</td>
+          <td>{{ r.horaEntrada.strftime("%H:%M") if r.horaEntrada else '---' }}</td>
+          <td>{{ r.horaSaida.strftime("%H:%M") if r.horaSaida else '---' }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4">Nenhum registro de ponto encontrado.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('hr.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard RH</a>
+  </article>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Treinamentos{% endblock %}
+
+{% block content %}
+  <h2>Treinamentos e Capacitações</h2>
+  
+  <article>
+    <h4>Treinamentos Disponíveis</h4>
+    <table>
+      <thead>
+        <tr>
+          <th>Título</th>
+          <th>Descrição</th>
+          <th>Data</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for t in disponiveis %}
+        <tr>
+          <td>{{ t.titulo }}</td>
+          <td>{{ t.descricao }}</td>
+          <td>{{ t.data_inicio.strftime('%d/%m/%Y') }}</td>
+          <td>
+            <a href="{{ url_for('employee.inscrever_treinamento', id_treinamento=t.id) }}" role="button" class="contrast">
+              Inscrever-se
+            </a>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4">Nenhum novo treinamento disponível no momento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </article>
+
+  <article>
+    <h4>Meus Treinamentos Inscritos</h4>
+    <table>
+      <thead>
+        <tr><th>Título</th><th>Data</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        {% for i in inscritos %}
+        <tr>
+          <td>{{ i.treinamento.titulo }}</td>
+          <td>{{ i.treinamento.data_inicio.strftime('%d/%m/%Y') }}</td>
+          <td>{{ i.status }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="3">Você não está inscrito em nenhum treinamento.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('employee.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard</a>
+  </article>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Minhas Avaliações{% endblock %}
+
+{% block content %}
+  <h2>Meu Histórico de Avaliações</h2>
+  
+  <article>
+    <table>
+      <thead>
+        <tr>
+          <th>Data</th>
+          <th>Avaliador (Gestor)</th>
+          <th>Nota</th>
+          <th>Comentários</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for aval in historico %}
+        <tr>
+          <td>{{ aval.data.strftime('%d/%m/%Y') }}</td>
+          <td>{{ aval.gestor.nome }}</td>
+          <td>{{ aval.nota }} / 5</td>
+          <td>{{ aval.comentarios }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4">Você ainda não recebeu nenhuma avaliação.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('employee.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard</a>
+  </article>
+{% endblock %}

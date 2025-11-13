@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Candidatos para {{ vaga.titulo }}{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Analisar Candidatos</h2>
+    <h3>Vaga: {{ vaga.titulo }}</h3>
+  </hgroup>
+  
+  <article>
+    <table>
+      <thead>
+        <tr>
+          <th>Candidato</th>
+          <th>Email</th>
+          <th>Currículo (Resumo)</th>
+          <th>Status</th>
+          <th>Ação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in candidaturas %}
+        <tr>
+          <td>{{ c.candidato.nome }}</td>
+          <td>{{ c.candidato.email }}</td>
+          <td>{{ c.candidato.curriculo }}</td>
+          <td><strong>{{ c.status }}</strong></td>
+          <td>
+  {% if c.status == 'Aplicado' %}
+    <a href="{{ url_for('hr.marcar_entrevista', id_candidatura=c.id) }}" role="button" class="contrast outline">
+      Marcar Entrevista
+    </a>
+    
+  {% elif c.status == 'Entrevista Marcada' %}
+    <a href="{{ url_for('hr.aprovar_candidato', id_candidatura=c.id) }}" role="button" class="contrast">
+      Aprovar
+    </a>
+    <a href="{{ url_for('hr.reprovar_candidato', id_candidatura=c.id) }}" role="button" class="secondary">
+      Reprovar
+    </a>
+    
+  {% elif c.status == 'Documentação em Análise' %}
+    <a href="{{ url_for('hr.revisar_documentos', id_candidatura=c.id) }}" role="button" class="contrast">
+      Revisar Documentos
+    </a>
+    
+  {% else %}
+     <strong>{{ c.status }}</strong>
+  {% endif %}
+</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5">Nenhum candidato aplicou para esta vaga ainda.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('hr.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard RH</a>
+  </article>
+{% endblock %}

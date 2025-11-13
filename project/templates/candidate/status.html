@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}Minhas Candidaturas{% endblock %}
+
+{% block content %}
+  <h1>Olá, {{ candidato.nome }}!</h1>
+  <p>Acompanhe o status das suas candidaturas.</p>
+
+  <article>
+    <h3>Minhas Aplicações</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Vaga</th>
+          <th>Departamento</th>
+          <th>Status da Aplicação</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in candidaturas %}
+        <tr>
+          <td>{{ c.vaga.titulo }}</td>
+          <td>{{ c.vaga.departamento }}</td>
+          <td>
+            {% if c.status == 'Aprovado - Pendente Documentação' %}
+              <strong>{{ c.status }}</strong>
+              <a href="{{ url_for('candidate.enviar_documentos', id_candidatura=c.id) }}" role="button" class="contrast">
+                Enviar Documentos
+              </a>
+            {% else %}
+              <strong>{{ c.status }}</strong>
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="3">Você ainda não se candidatou a nenhuma vaga.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('candidate.ver_vagas') }}" role="button" class="secondary">Ver Vagas Abertas</a>
+  </article>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Avaliar Desempenho{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Avaliar Desempenho</h2>
+    <h3>Colaborador: {{ colaborador.nome }}</h3>
+  </hgroup>
+  
+  <article>
+    <form method="POST">
+      <label for="nota">Nota (de 1 a 5)</label>
+      <input type="number" id="nota" name="nota" min="1" max="5" required>
+      
+      <label for="comentarios">Comentários</label>
+      <textarea id="comentarios" name="comentarios" rows="5"></textarea>
+      
+      <button type="submit">Salvar Avaliação</button>
+      <a href="{{ url_for('manager.dashboard') }}" role="button" class="secondary">Cancelar</a>
+    </form>
+  </article>
+{% endblock %}

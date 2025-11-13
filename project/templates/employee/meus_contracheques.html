@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Meus Contracheques{% endblock %}
+
+{% block content %}
+  <h2>Meu Histórico de Pagamentos</h2>
+  
+  <article>
+    <table>
+      <thead>
+        <tr>
+          <th>Mês Referência</th>
+          <th>Data Pagamento</th>
+          <th>Valor Bruto</th>
+          <th>Valor Líquido</th>
+          <th>Documento</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for cc in historico %}
+        <tr>
+          <td>{{ cc.mes_referencia }}</td>
+          <td>{{ cc.data_pagamento.strftime('%d/%m/%Y') }}</td>
+          <td>R$ {{ "%.2f"|format(cc.valor_bruto) }}</td>
+          <td>R$ {{ "%.2f"|format(cc.valor_liquido) }}</td>
+          <td>
+            {% if cc.link_pdf %}
+              <a href="{{ cc.link_pdf }}">Ver PDF</a>
+            {% else %}
+              ---
+            {% endif %}
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5">Nenhum contracheque lançado para você.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    <a href="{{ url_for('employee.dashboard') }}" role="button" class="secondary">Voltar ao Dashboard</a>
+  </article>
+{% endblock %}

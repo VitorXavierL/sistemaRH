@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Lançar Contracheque{% endblock %}
+
+{% block content %}
+  <hgroup>
+    <h2>Lançar Contracheque</h2>
+    <h3>Selecione o colaborador e preencha os valores</h3>
+  </hgroup>
+  
+  <article>
+    <form method="POST">
+      <label for="colaborador_id">Colaborador</label>
+      <select id="colaborador_id" name="colaborador_id" required>
+        <option value="" disabled selected>Selecione um colaborador...</option>
+        {% for colab in colaboradores %}
+          <option value="{{ colab.id }}">{{ colab.nome }}</option>
+        {% endfor %}
+      </select>
+      
+      <label for="mes_referencia">Mês de Referência (ex: Outubro/2025)</label>
+      <input type="text" id="mes_referencia" name="mes_referencia" required>
+      
+      <label for="data_pagamento">Data do Pagamento</label>
+      <input type="date" id="data_pagamento" name="data_pagamento" required>
+
+      <div class="grid">
+        <label for="valor_bruto">Valor Bruto</label>
+        <input type="number" step="0.01" id="valor_bruto" name="valor_bruto" required>
+        
+        <label for="valor_liquido">Valor Líquido</label>
+        <input type="number" step="0.01" id="valor_liquido" name="valor_liquido" required>
+      </div>
+      
+      <button type="submit">Lançar</button>
+      <a href="{{ url_for('hr.dashboard') }}" role="button" class="secondary">Cancelar</a>
+    </form>
+  </article>
+{% endblock %}

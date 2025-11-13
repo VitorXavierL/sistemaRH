@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Publicar Vaga{% endblock %}
+{% block content %}
+  <article>
+    <h2>Publicar Nova Vaga</h2>
+    <form method="POST">
+      <label for="titulo">Título da Vaga</label>
+      <input type="text" id="titulo" name="titulo" required>
+      <label for="departamento">Departamento</label>
+      <input type="text" id="departamento" name="departamento" required>
+      <label for="descricao">Descrição da Vaga</label>
+      <textarea id="descricao" name="descricao" rows="5"></textarea>
+      <button type="submit">Publicar</button>
+    </form>
+  </article>
+{% endblock %}
